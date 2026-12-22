@@ -1,0 +1,5 @@
+﻿split,samples,missing_rows,avg_question_chars,avg_answer_chars,duplicate_pairs,titles,presidents
+train,3448,0,84.28,1663.32,76,175,4
+test,308,0,88.37,1856.25,0,0,0
+迁移数据-train,3000,0,57.92,164.38,0,0,0
+迁移数据-test,500,0,58.06,172.73,0,0,0

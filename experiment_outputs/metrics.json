@@ -1,0 +1,385 @@
+{
+  "run_date": "2026-12-23",
+  "seed": 42,
+  "device": "cuda",
+  "dataset": "ailsntua/QEvasion",
+  "dataset_commit": "3afc18f0b582b3cfdb927822cff57ddc6e871f9c",
+  "dataset_rows": {
+    "train": 3448,
+    "val_sub": 473,
+    "test": 308
+  },
+  "best_model": "RoBERTa-base 句对微调",
+  "results": [
+    {
+      "model": "多数类基线",
+      "accuracy": 0.6688311688311688,
+      "macro_precision": 0.22294372294372292,
+      "macro_recall": 0.3333333333333333,
+      "macro_f1": 0.26718547341115434,
+      "per_class": {
+        "Clear Reply": {
+          "support": 79,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Ambivalent Reply": {
+          "support": 206,
+          "precision": 0.6688311688311688,
+          "recall": 1.0,
+          "f1": 0.8015564202334631
+        },
+        "Clear Non-Reply": {
+          "support": 23,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          0,
+          79,
+          0
+        ],
+        [
+          0,
+          206,
+          0
+        ],
+        [
+          0,
+          23,
+          0
+        ]
+      ],
+      "train_seconds": 0.0,
+      "note": "全预测多数类 Ambivalent Reply"
+    },
+    {
+      "model": "TF-IDF + LR",
+      "accuracy": 0.5064935064935064,
+      "macro_precision": 0.41931341488116497,
+      "macro_recall": 0.4152538146559017,
+      "macro_f1": 0.41496774553699706,
+      "per_class": {
+        "Clear Reply": {
+          "support": 79,
+          "precision": 0.22330097087378642,
+          "recall": 0.2911392405063291,
+          "f1": 0.25274725274725274
+        },
+        "Ambivalent Reply": {
+          "support": 206,
+          "precision": 0.6868131868131868,
+          "recall": 0.6067961165048543,
+          "f1": 0.6443298969072165
+        },
+        "Clear Non-Reply": {
+          "support": 23,
+          "precision": 0.34782608695652173,
+          "recall": 0.34782608695652173,
+          "f1": 0.34782608695652173
+        }
+      },
+      "confusion_matrix": [
+        [
+          23,
+          50,
+          6
+        ],
+        [
+          72,
+          125,
+          9
+        ],
+        [
+          8,
+          7,
+          8
+        ]
+      ],
+      "train_seconds": 4.54,
+      "vector_length": 50000,
+      "note": "最佳消融配置: unigram+bigram (1,2), class_weight=balanced"
+    },
+    {
+      "model": "预训练表示（MiniLM + LR）",
+      "accuracy": 0.5292207792207793,
+      "macro_precision": 0.43203082609641696,
+      "macro_recall": 0.47080254268834615,
+      "macro_f1": 0.434496345499131,
+      "per_class": {
+        "Clear Reply": {
+          "support": 79,
+          "precision": 0.35398230088495575,
+          "recall": 0.5063291139240507,
+          "f1": 0.4166666666666667
+        },
+        "Ambivalent Reply": {
+          "support": 206,
+          "precision": 0.7516339869281046,
+          "recall": 0.558252427184466,
+          "f1": 0.6406685236768802
+        },
+        "Clear Non-Reply": {
+          "support": 23,
+          "precision": 0.19047619047619047,
+          "recall": 0.34782608695652173,
+          "f1": 0.24615384615384617
+        }
+      },
+      "confusion_matrix": [
+        [
+          40,
+          32,
+          7
+        ],
+        [
+          64,
+          115,
+          27
+        ],
+        [
+          9,
+          6,
+          8
+        ]
+      ],
+      "train_seconds": 14.35,
+      "vector_length": 1536,
+      "note": "all-MiniLM-L6-v2 [u,v,|u-v|,u*v] + balanced LR"
+    },
+    {
+      "model": "RoBERTa-base 句对微调",
+      "accuracy": 0.6266233766233766,
+      "macro_precision": 0.5517783319758279,
+      "macro_recall": 0.6534269119587927,
+      "macro_f1": 0.5784341940771459,
+      "per_class": {
+        "Clear Reply": {
+          "support": 79,
+          "precision": 0.4392523364485981,
+          "recall": 0.5949367088607594,
+          "f1": 0.5053763440860215
+        },
+        "Ambivalent Reply": {
+          "support": 206,
+          "precision": 0.8113207547169812,
+          "recall": 0.6262135922330098,
+          "f1": 0.7068493150684931
+        },
+        "Clear Non-Reply": {
+          "support": 23,
+          "precision": 0.40476190476190477,
+          "recall": 0.7391304347826086,
+          "f1": 0.5230769230769231
+        }
+      },
+      "confusion_matrix": [
+        [
+          47,
+          26,
+          6
+        ],
+        [
+          58,
+          129,
+          19
+        ],
+        [
+          2,
+          4,
+          17
+        ]
+      ],
+      "train_seconds": 362.31,
+      "vector_length": 768,
+      "best_epoch": 3,
+      "best_val_f1": 0.5752212338488364,
+      "epoch_logs": [
+        {
+          "epoch": 1,
+          "train_loss": 1.062785266067392,
+          "val_acc": 0.5919661733615222,
+          "val_macro_f1": 0.43524168377246014
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.8586182796186016,
+          "val_acc": 0.5264270613107822,
+          "val_macro_f1": 0.5249746561848473
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.7079529185048354,
+          "val_acc": 0.5792811839323467,
+          "val_macro_f1": 0.5752212338488364
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.6100053997530092,
+          "val_acc": 0.5898520084566596,
+          "val_macro_f1": 0.561480201284916
+        }
+      ],
+      "note": "反频率加权损失 + title分组早停(ep=3) + FP16"
+    },
+    {
+      "model": "迁移数据模型（QNLI）",
+      "accuracy": 0.856,
+      "macro_precision": 0.8569249297470896,
+      "macro_recall": 0.8556912195356131,
+      "macro_f1": 0.8558131338214325,
+      "per_class": {
+        "entailment": {
+          "support": 247,
+          "precision": 0.8723404255319149,
+          "recall": 0.8299595141700404,
+          "f1": 0.8506224066390041
+        },
+        "not_entailment": {
+          "support": 253,
+          "precision": 0.8415094339622642,
+          "recall": 0.8814229249011858,
+          "f1": 0.861003861003861
+        }
+      },
+      "confusion_matrix": [
+        [
+          205,
+          42
+        ],
+        [
+          30,
+          223
+        ]
+      ],
+      "train_seconds": 124.77,
+      "vector_length": 768,
+      "best_epoch": 2,
+      "epoch_logs": [
+        {
+          "epoch": 1,
+          "train_loss": 0.6048758697509765,
+          "val_acc": 0.8283333333333334,
+          "val_macro_f1": 0.8282756148594388
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.38359347979227704,
+          "val_acc": 0.845,
+          "val_macro_f1": 0.8449788999058205
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.26242632865905763,
+          "val_acc": 0.845,
+          "val_macro_f1": 0.8449272019364646
+        }
+      ],
+      "note": "同一 RoBERTa 训练管线切换 2 分类头 (ep=2)"
+    }
+  ],
+  "group_analysis": [
+    {
+      "split": "test",
+      "dimension": "回答长度分桶",
+      "group": "短回答 (≤999字)",
+      "samples": 103,
+      "accuracy": 0.6019,
+      "macro_f1": 0.6119
+    },
+    {
+      "split": "test",
+      "dimension": "回答长度分桶",
+      "group": "中回答 (1000~2240字)",
+      "samples": 102,
+      "accuracy": 0.5882,
+      "macro_f1": 0.4805
+    },
+    {
+      "split": "test",
+      "dimension": "回答长度分桶",
+      "group": "长回答 (>2240字)",
+      "samples": 103,
+      "accuracy": 0.6893,
+      "macro_f1": 0.4367
+    },
+    {
+      "split": "val(title分组)",
+      "dimension": "president",
+      "group": "Barack Obama",
+      "samples": 112,
+      "accuracy": 0.6696,
+      "macro_f1": 0.6083
+    },
+    {
+      "split": "val(title分组)",
+      "dimension": "president",
+      "group": "Donald J. Trump",
+      "samples": 237,
+      "accuracy": 0.5612,
+      "macro_f1": 0.5864
+    },
+    {
+      "split": "val(title分组)",
+      "dimension": "president",
+      "group": "George W. Bush",
+      "samples": 63,
+      "accuracy": 0.4921,
+      "macro_f1": 0.4189
+    },
+    {
+      "split": "val(title分组)",
+      "dimension": "president",
+      "group": "Joseph R. Biden",
+      "samples": 61,
+      "accuracy": 0.5738,
+      "macro_f1": 0.4409
+    }
+  ],
+  "tfidf_ablation": [
+    {
+      "ngram": "unigram (1,1)",
+      "class_weight": "None",
+      "vector_len": 11609,
+      "accuracy": 0.6266233766233766,
+      "macro_precision": 0.4842344431048873,
+      "macro_recall": 0.3666611452784115,
+      "macro_f1": 0.36635736660612284,
+      "train_seconds": 2.12
+    },
+    {
+      "ngram": "unigram (1,1)",
+      "class_weight": "balanced",
+      "vector_len": 11609,
+      "accuracy": 0.5162337662337663,
+      "macro_precision": 0.39636465531044845,
+      "macro_recall": 0.4124361255528067,
+      "macro_f1": 0.4004604188110233,
+      "train_seconds": 2.07
+    },
+    {
+      "ngram": "unigram+bigram (1,2)",
+      "class_weight": "None",
+      "vector_len": 50000,
+      "accuracy": 0.6623376623376623,
+      "macro_precision": 0.7017399267399268,
+      "macro_recall": 0.3844604980292206,
+      "macro_f1": 0.38517734665882813,
+      "train_seconds": 4.39
+    },
+    {
+      "ngram": "unigram+bigram (1,2)",
+      "class_weight": "balanced",
+      "vector_len": 50000,
+      "accuracy": 0.5064935064935064,
+      "macro_precision": 0.41931341488116497,
+      "macro_recall": 0.4152538146559017,
+      "macro_f1": 0.41496774553699706,
+      "train_seconds": 4.54
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+# Hugging Face & matplotlib local caches
+.hf_cache/
+.mplconfig/
+
+# Large raw snapshots & model weights
+*_snapshot.csv
+*.pt
+*.pth
+*.bin
+*.safetensors
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+*.tmp
+~$*

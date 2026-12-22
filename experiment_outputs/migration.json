@@ -1,0 +1,124 @@
+{
+  "migration_dataset": "nyu-mll/glue (qnli)",
+  "train_rows": 3000,
+  "test_rows": 500,
+  "tfidf_baseline": {
+    "model": "迁移数据基线（QNLI TF-IDF+LR）",
+    "accuracy": 0.596,
+    "macro_precision": 0.597642184185863,
+    "macro_recall": 0.5950296842745355,
+    "macro_f1": 0.5928470072239422,
+    "per_class": {
+      "entailment": {
+        "support": 247,
+        "precision": 0.6076555023923444,
+        "recall": 0.5141700404858299,
+        "f1": 0.5570175438596491
+      },
+      "not_entailment": {
+        "support": 253,
+        "precision": 0.5876288659793815,
+        "recall": 0.6758893280632411,
+        "f1": 0.6286764705882353
+      }
+    },
+    "confusion_matrix": [
+      [
+        127,
+        120
+      ],
+      [
+        82,
+        171
+      ]
+    ],
+    "train_seconds": 0.73,
+    "vector_length": 17093
+  },
+  "direct_transfer": {
+    "model": "直接迁移（QEvasion→QNLI）",
+    "accuracy": 0.524,
+    "macro_precision": 0.614971667163734,
+    "macro_recall": 0.5185066649597542,
+    "macro_f1": 0.39340184324280236,
+    "per_class": {
+      "entailment": {
+        "support": 247,
+        "precision": 0.7142857142857143,
+        "recall": 0.06072874493927125,
+        "f1": 0.11194029850746269
+      },
+      "not_entailment": {
+        "support": 253,
+        "precision": 0.5156576200417536,
+        "recall": 0.9762845849802372,
+        "f1": 0.674863387978142
+      }
+    },
+    "confusion_matrix": [
+      [
+        15,
+        232
+      ],
+      [
+        6,
+        247
+      ]
+    ]
+  },
+  "adapted_training": {
+    "model": "适配后训练（QNLI RoBERTa-base）",
+    "accuracy": 0.856,
+    "macro_precision": 0.8569249297470896,
+    "macro_recall": 0.8556912195356131,
+    "macro_f1": 0.8558131338214325,
+    "per_class": {
+      "entailment": {
+        "support": 247,
+        "precision": 0.8723404255319149,
+        "recall": 0.8299595141700404,
+        "f1": 0.8506224066390041
+      },
+      "not_entailment": {
+        "support": 253,
+        "precision": 0.8415094339622642,
+        "recall": 0.8814229249011858,
+        "f1": 0.861003861003861
+      }
+    },
+    "confusion_matrix": [
+      [
+        205,
+        42
+      ],
+      [
+        30,
+        223
+      ]
+    ],
+    "train_seconds": 124.77,
+    "vector_length": 768,
+    "best_epoch": 2,
+    "epoch_logs": [
+      {
+        "epoch": 1,
+        "train_loss": 0.6048758697509765,
+        "val_acc": 0.8283333333333334,
+        "val_macro_f1": 0.8282756148594388
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.38359347979227704,
+        "val_acc": 0.845,
+        "val_macro_f1": 0.8449788999058205
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.26242632865905763,
+        "val_acc": 0.845,
+        "val_macro_f1": 0.8449272019364646
+      }
+    ],
+    "note": "同一 RoBERTa 训练管线切换 2 分类头 (ep=2)"
+  }
+}

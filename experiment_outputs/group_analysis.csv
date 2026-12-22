@@ -1,0 +1,8 @@
+﻿split,dimension,group,samples,accuracy,macro_f1
+test,回答长度分桶,短回答 (≤999字),103,0.6019,0.6119
+test,回答长度分桶,中回答 (1000~2240字),102,0.5882,0.4805
+test,回答长度分桶,长回答 (>2240字),103,0.6893,0.4367
+val(title分组),president,Barack Obama,112,0.6696,0.6083
+val(title分组),president,Donald J. Trump,237,0.5612,0.5864
+val(title分组),president,George W. Bush,63,0.4921,0.4189
+val(title分组),president,Joseph R. Biden,61,0.5738,0.4409
