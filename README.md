@@ -5,7 +5,6 @@
 - **源任务数据集**：[`ailsntua/QEvasion`](https://huggingface.co/datasets/ailsntua/QEvasion)（commit `3afc18f0b582b3cfdb927822cff57ddc6e871f9c`，train=3,448，test=308）
 - **跨场景迁移数据集**：[`nyu-mll/glue`](https://huggingface.co/datasets/nyu-mll/glue) `qnli` 子集（分层采样 train=3,000，test=500）
 - **选定扩展研究**：**数据效率（Data Efficiency）**——在 `0% / 10% / 30% / 100%` 四档标注规模与 3 组随机种子（`42 / 102 / 202`）下系统对比 `TF-IDF+LR`、`MiniLM+LR`、`RoBERTa-base (Vanilla)` 与 `QEvasion→QNLI RoBERTa-base (Warm-Start)`。
-- **作者**：邹瀚泓（深圳大学 计算机与软件学院，2023级 软件工程（腾班））| GitHub: [`ComedianWatch`](https://github.com/ComedianWatch)
 
 ---
 
